@@ -1,5 +1,5 @@
 import { api } from "@/lib/axios";
-import { dashboardProjectSchema, type Project, type ProjectFormData } from "@/types/projects";
+import { dashboardProjectSchema, projectSchema, type Project, type ProjectFormData } from "@/types/projects";
 import { isAxiosError } from "axios";
 
 export const createProject = async (formData: ProjectFormData) => {
@@ -29,7 +29,7 @@ export const getProjectById = async (projectId: Project["_id"]) => {
   try {
     const url = `/projects/${projectId}`
     const { data } = await api(url)
-    const result = dashboardProjectSchema.safeParse(data.data)
+    const result = projectSchema.safeParse(data.data)
     if (result.success) return result.data
   } catch (error) {
     if (isAxiosError(error) && error.response) {

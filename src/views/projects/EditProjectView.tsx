@@ -1,15 +1,21 @@
 import { getProjectById } from "@/api/ProjectAPI"
+import ProjectForm from "@/components/projects/ProjectForm"
 import { useQuery } from "@tanstack/react-query"
-import { Link, useParams } from "react-router"
+import { useForm } from "react-hook-form"
+import { Link, Navigate, useParams } from "react-router"
 
 export default function EditProjectView() {
   const params = useParams()
     const projectId = params.projectId!
 
-  const {} = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["editProject", projectId],
     queryFn: () => getProjectById(projectId)
   })
+  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: data })
+
+  if (isLoading) return <p>Cargando...</p>
+  if (isError) return <Navigate to="/404" />  
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -27,13 +33,13 @@ export default function EditProjectView() {
           onSubmit={handleSubmit(handleSubmitForm)}
           noValidate
         >
-          <ProjectForm register={register} errors={errors} />
+          <ProjectForm register={register} errors={errors} /> */}
           <input
             type="submit"
-            value="Crear Proyecto"
+            value="Editar Proyecto"
             className="bg-purple-400 py-1 px-4 text-lg font-semibold text-white w-full"
           />
-        </form> */}
+        </form>
       </div>
     </div>
   )

@@ -16,7 +16,7 @@ export default function App() {
           <Route path="/projects/create" element={<CreateProjectsView />} />
           <Route path="/projects/:projectId" element={<ProjectDetailsView />} />
           <Route path="/projects/:projectId/edit" element={<EditProjectView />} />
-          <Route path="/notFound" element={<NotFoundView />} />
+          <Route path="/404" element={<NotFoundView />} />
         </Route>
       </Routes>
     </BrowserRouter>

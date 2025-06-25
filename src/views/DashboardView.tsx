@@ -1,23 +1,19 @@
 import { getAllProjects } from "@/api/ProjectAPI";
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid';
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Fragment } from 'react';
 import { Link, Navigate } from "react-router";
 
-
-
 export default function DashboardView() {
-  const queryClient = useQueryClient()
-queryClient.invalidateQueries({ queryKey: ["editProject"] })
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["projects"],
     queryFn: getAllProjects,
-    
   })
 
   if (isLoading) return <p>Cargando...</p>
-  if (isError) return <Navigate to={"/notFound"} />
+  if (isError) return <Navigate to="/404" />
 
   if (data) return (
     <>
