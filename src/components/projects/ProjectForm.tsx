@@ -6,6 +6,7 @@ type ProjectFormProps = {
   register: UseFormRegister<ProjectFormData>
   errors: FieldErrors<ProjectFormData>
 }
+
 export default function ProjectForm({ register, errors }: ProjectFormProps) {
   return (
     <>

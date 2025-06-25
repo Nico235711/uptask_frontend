@@ -25,7 +25,7 @@ export default function CreateProjectsView() {
     }
   })
 
-  const handleSubmitForm = (data: ProjectFormData) => mutate(data)
+  const handleSubmitForm = (formData: ProjectFormData) => mutate(formData)
 
   return (
     <div className="max-w-3xl mx-auto">
