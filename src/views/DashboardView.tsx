@@ -1,14 +1,19 @@
 import { getAllProjects } from "@/api/ProjectAPI";
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid';
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Fragment } from 'react';
 import { Link, Navigate } from "react-router";
 
+
+
 export default function DashboardView() {
+  const queryClient = useQueryClient()
+queryClient.invalidateQueries({ queryKey: ["editProject"] })
   const { data, isLoading, isError } = useQuery({
     queryKey: ["projects"],
-    queryFn: getAllProjects
+    queryFn: getAllProjects,
+    
   })
 
   if (isLoading) return <p>Cargando...</p>
@@ -54,13 +59,13 @@ export default function DashboardView() {
                     className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none"
                   >
                     <MenuItem>
-                      <Link to={``}
+                      <Link to={`/projects/${project._id}`}
                         className='block px-3 py-1 text-sm leading-6 text-gray-900'>
                         Ver Proyecto
                       </Link>
                     </MenuItem>
                     <MenuItem>
-                      <Link to={``}
+                      <Link to={`/projects/${project._id}/edit`}
                         className='block px-3 py-1 text-sm leading-6 text-gray-900'>
                         Editar Proyecto
                       </Link>
