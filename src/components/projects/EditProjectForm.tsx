@@ -57,7 +57,7 @@ export default function EditProjectForm({ data, projectId }: EditProjectFormProp
           <input
             type="submit"
             value="Guardar Cambios"
-            className="bg-purple-400 py-1 px-4 text-lg font-semibold text-white w-full"
+            className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white w-full"
           />
         </form>
       </div>

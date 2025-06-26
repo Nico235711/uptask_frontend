@@ -40,7 +40,7 @@ export default function DashboardView() {
             <nav className="mt-2">
               <Link
                 to="/projects/create"
-                className="bg-purple-400 py-1 px-4 text-lg font-semibold text-white"
+                className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white"
               >Crear Proyecto</Link>
             </nav>
             <ul role="list" className="divide-y divide-gray-100 border border-gray-100 mt-10 bg-white shadow-lg">
@@ -48,8 +48,8 @@ export default function DashboardView() {
                 <li key={project._id} className="flex justify-between gap-x-6 px-5 py-10">
                   <div className="flex min-w-0 gap-x-4">
                     <div className="min-w-0 flex-auto space-y-2">
-                      <Link to={``}
-                        className="text-gray-600 cursor-pointer hover:underline text-3xl font-bold"
+                      <Link to={`/projects/${project._id}`} 
+                      className="text-gray-600 cursor-pointer hover:underline text-3xl font-bold"
                       >{project.projectName}</Link>
                       <p className="text-sm text-gray-400">
                         Cliente: {project.clientName}

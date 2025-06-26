@@ -1,4 +1,4 @@
-import { Outlet } from "react-router"
+import { Link, Outlet } from "react-router"
 import Logo from "@/components/Logo"
 import Navbar from "@/components/Navbar"
 import { ToastContainer } from "react-toastify"
@@ -11,7 +11,9 @@ export default function AppLayout() {
       <header className="bg-gray-800 p-10">
         <div className="max-w-6xl mx-auto flex flex-col items-center lg:flex-row lg:justify-between">
           <div className="w-64">
-            <Logo />
+            <Link to={"/"}>
+              <Logo />
+            </Link>
           </div>
           <div>
             <Navbar />

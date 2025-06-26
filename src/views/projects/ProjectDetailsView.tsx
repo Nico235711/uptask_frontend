@@ -1,17 +1,40 @@
-import { Link } from "react-router";
+import { getProjectById } from "@/api/ProjectAPI";
+import AddTaskModal from "@/components/tasks/AddTaskModal";
+import { useQuery } from "@tanstack/react-query";
+import { Link, Navigate, useNavigate, useParams } from "react-router";
 
 export default function ProjectDetailsView() {
+  const params = useParams()
+  const projectId = params.projectId!
 
-  return (
+  const navigate = useNavigate()
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["editProject", projectId],
+    queryFn: () => getProjectById(projectId),
+    retry: false
+  })
+
+  if (isLoading) return <p>Cargando...</p>
+  if (isError) return <Navigate to="/404" />
+  if (data) return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-4xl font-bold text-gray-800">Nuevo Proyecto</h1>
-      <p className="text-lg text-gray-600">Llena el siguiente formulario para crear un nuevo proyecto</p>
-      <nav className="mt-2">
+      <h1 className="text-4xl font-bold text-gray-800">{data.projectName}</h1>
+      <p className="text-lg text-gray-600">{data.description}</p>
+      <nav className="mt-2 space-x-2">
         <Link
           to="/"
-          className="bg-purple-400 py-1 px-4 text-lg font-semibold text-white"
+          className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
+        <button
+          type="button"
+          className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white cursor-pointer"
+          onClick={() => navigate("?newTask=true")}
+        >
+          Agregar Tarea
+        </button>
       </nav>
+      <AddTaskModal />
     </div>
   )
 }
