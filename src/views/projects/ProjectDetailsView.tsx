@@ -1,5 +1,6 @@
 import { getProjectById } from "@/api/ProjectAPI";
 import AddTaskModal from "@/components/tasks/AddTaskModal";
+import TaskList from "@/components/tasks/TaskList";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 
@@ -34,6 +35,7 @@ export default function ProjectDetailsView() {
           Agregar Tarea
         </button>
       </nav>
+      <TaskList tasks={data.tasks} />
       <AddTaskModal />
     </div>
   )

@@ -20,12 +20,12 @@ export default function AddTaskModal() {
   const params = useParams()
   const projectId = params.projectId!
   const navigate = useNavigate()
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: initialValues })
+  const { register, handleSubmit, formState: { errors }, reset } = useForm({ defaultValues: initialValues })
   const { mutate } = useMutation({
     mutationFn: createTask,
     onSuccess: (response) => {
       toast.success(response)
-      // queryClient.invalidateQueries({ queryKey: ["editProject", projectId] })
+      reset()
       navigate(pathname)
     },
     onError: (response) => {
@@ -82,6 +82,7 @@ export default function AddTaskModal() {
                   <form
                     className='mt-2'
                     onSubmit={handleSubmit(handleSubmitForm)}
+                    noValidate
                   >
                     <TaskForm register={register} errors={errors} />
                     <input

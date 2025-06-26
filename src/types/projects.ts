@@ -1,10 +1,12 @@
 import { z } from "zod";
+import { taskSchema } from "./tasks";
 
 export const projectSchema = z.object({
   _id: z.string(),
   projectName: z.string(),
   clientName: z.string(),
   description: z.string(),
+  tasks: z.array(taskSchema)
 })
 
 export const dashboardProjectSchema = z.array(
