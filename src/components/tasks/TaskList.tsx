@@ -12,9 +12,26 @@ type TaskStatusGroup = {
 const initialStatusGroup: TaskStatusGroup = {
   pending: [],
   onHold: [],
-  inProgess: [],
+  inProgress: [],
   underReview: [],
   completed: [],
+}
+
+const statusTranslations: { [k: string]: string } = {
+  pending: "pendiente",
+  onHold: "en espera",
+  inProgress: "en progreso",
+  underReview: "en revisión",
+  completed: "completada",
+}
+
+const taskStatusClasses: { [k: string]: string }  = {
+  pending: "border-b-4 border-b-yellow-400",         // Pendiente
+  onHold: "border-b-4 border-b-orange-500",          // En pausa
+  inProgress: "border-b-4 border-b-blue-500",        // En progreso
+  underReview: "border-b-4 border-b-violet-500",     // En revisión
+  completed: "border-b-4 border-b-green-500",        // Completada
+  cancelled: "border-b-4 border-b-red-500",          // Cancelada
 }
 
 export default function TaskList({ tasks }: TaskListProps) {
@@ -29,9 +46,12 @@ export default function TaskList({ tasks }: TaskListProps) {
     <>
       <h2 className="text-5xl font-black my-10">Tareas</h2>
 
-      <div className='flex flex-col gap-5 pb-32'>
+      <div className='grid gap-5 md:grid-cols-2 lg:grid-cols-3'>
         {Object.entries(groupedTasks).map(([status, tasks]) => (
-          <div key={status} className='min-w-[300px] 2xl:min-w-0 2xl:w-1/5'>
+          <div key={status} className=''>
+            <h3
+              className={`${taskStatusClasses[status]} bg-white capitalize py-2 text-center text-lg`}
+            >{statusTranslations[status]}</h3>
             <ul className='mt-5 space-y-5'>
               {tasks.length === 0 ? (
                 <li className="text-gray-500 text-center pt-3">No Hay tareas</li>

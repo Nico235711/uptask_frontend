@@ -21,34 +21,22 @@ export const createTask = async ({ formData, projectId }: Pick<TaskAPI, "formDat
   }
 }
 
-// export const getAllTasks = async () => {
-//   try {
-//     const { data } = await api("/tasks")
-//     const result = dashboardTaskSchema.safeParse(data.data)
-//     if (result.success) return result.data
-//   } catch (error) {
-//     if (isAxiosError(error) && error.response) {
-//       throw new Error(error.response.data.message)
-//     }
-//   }
-// }
-
-export const getTaskById = async (taskId: Task["_id"]) => {
+export const getTaskById = async ({ projectId, taskId }: Pick<TaskAPI, "projectId" | "taskId">)  => {
   try {
-    const url = `/tasks/${taskId}`
+    const url = `/projects/${projectId}/tasks/${taskId}`
     const { data } = await api(url)
     const result = taskSchema.safeParse(data.data)
     if (result.success) return result.data
   } catch (error) {
     if (isAxiosError(error) && error.response) {
-      throw new Error(error.response.data .message)
+      throw new Error(error.response.data.message)
     }
   }
 }
 
-export const updateTaskById = async ({ formData, taskId }: TaskAPI) => {
+export const updateTaskById = async ({ formData, projectId, taskId }: Pick<TaskAPI, "formData" | "projectId" | "taskId">) => {
   try {
-    const url = `/tasks/${taskId}`
+    const url = `/projects/${projectId}/tasks/${taskId}`
     const { data } = await api.put<string>(url, formData)
     return data
   } catch (error) {
@@ -58,9 +46,9 @@ export const updateTaskById = async ({ formData, taskId }: TaskAPI) => {
   }
 }
 
-export const deleteTaskById = async (taskId: Task["_id"]) => {
+export const deleteTaskById = async ({ projectId, taskId }: Pick<TaskAPI, "projectId" | "taskId">) => {
   try {
-    const url = `/tasks/${taskId}`
+    const url = `/projects/${projectId}/tasks/${taskId}`
     const { data } = await api.delete<string>(url)
     return data
   } catch (error) {

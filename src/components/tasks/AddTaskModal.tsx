@@ -1,12 +1,12 @@
+import { createTask } from '@/api/TaskAPI';
 import type { TaskFormData } from '@/types/tasks';
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from '@headlessui/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Fragment } from 'react';
 import { useForm } from 'react-hook-form';
 import { useLocation, useNavigate, useParams } from 'react-router';
-import TaskForm from './TaskForm';
-import { useMutation } from '@tanstack/react-query';
-import { createTask } from '@/api/TaskAPI';
 import { toast } from 'react-toastify';
+import TaskForm from './TaskForm';
 
 const initialValues: TaskFormData = {
   taskName: "",
@@ -15,15 +15,24 @@ const initialValues: TaskFormData = {
 
 export default function AddTaskModal() {
   const { pathname, search } = useLocation() // tiene el query param
-  const showModalNewTask = search.includes("newTask")
+  const queryParams = new URLSearchParams(search)
+  const taskModal = queryParams.get("newTask")
+  const show = taskModal ? true : false
 
   const params = useParams()
   const projectId = params.projectId!
   const navigate = useNavigate()
-  const { register, handleSubmit, formState: { errors }, reset } = useForm({ defaultValues: initialValues })
+  const queryClient = useQueryClient()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors},
+    reset } = useForm({ defaultValues: initialValues})
+
   const { mutate } = useMutation({
     mutationFn: createTask,
     onSuccess: (response) => {
+      queryClient.invalidateQueries({ queryKey: ["projectId", projectId] })
       toast.success(response)
       reset()
       navigate(pathname)
@@ -34,7 +43,7 @@ export default function AddTaskModal() {
   })
   const handleSubmitForm = (formData: TaskFormData) => {
     const data = {
-      formData, 
+      formData,
       projectId
     }
     mutate(data)
@@ -42,7 +51,7 @@ export default function AddTaskModal() {
 
   return (
     <>
-      <Transition appear show={showModalNewTask} as={Fragment}>
+      <Transition appear show={show} as={Fragment}>
         <Dialog as="div" className="relative z-10" onClose={() => navigate(pathname, { replace: true })}>
           <TransitionChild
             as={Fragment}
