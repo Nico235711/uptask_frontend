@@ -1,5 +1,6 @@
 import type { Project } from "@/types/projects"
 import TaskCard from "./TaskCard"
+import { statusTranslations } from "@/locales/es"
 
 type TaskListProps = {
   tasks: Project["tasks"]
@@ -15,14 +16,6 @@ const initialStatusGroup: TaskStatusGroup = {
   inProgress: [],
   underReview: [],
   completed: [],
-}
-
-const statusTranslations: { [k: string]: string } = {
-  pending: "pendiente",
-  onHold: "en espera",
-  inProgress: "en progreso",
-  underReview: "en revisión",
-  completed: "completada",
 }
 
 const taskStatusClasses: { [k: string]: string }  = {
@@ -50,7 +43,7 @@ export default function TaskList({ tasks }: TaskListProps) {
         {Object.entries(groupedTasks).map(([status, tasks]) => (
           <div key={status} className=''>
             <h3
-              className={`${taskStatusClasses[status]} bg-white capitalize py-2 text-center text-lg`}
+              className={`${taskStatusClasses[status]} bg-white py-2 text-center text-lg`}
             >{statusTranslations[status]}</h3>
             <ul className='mt-5 space-y-5'>
               {tasks.length === 0 ? (

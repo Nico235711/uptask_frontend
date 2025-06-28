@@ -6,6 +6,7 @@ import { isAxiosError } from "axios";
 type TaskAPI = {
   formData: TaskFormData
   taskId: Task["_id"]
+  status: Task["status"]
   projectId: Project["_id"]
 }
 
@@ -50,6 +51,18 @@ export const deleteTaskById = async ({ projectId, taskId }: Pick<TaskAPI, "proje
   try {
     const url = `/projects/${projectId}/tasks/${taskId}`
     const { data } = await api.delete<string>(url)
+    return data
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      throw new Error(error.response.data.message)
+    }
+  }
+}
+
+export const updateTaskStatus = async ({ projectId, taskId, status }: Pick<TaskAPI, "projectId" | "taskId" | "status">) => {
+  try {
+    const url = `/projects/${projectId}/tasks/${taskId}/status`
+    const { data } = await api.post<string>(url, { status })
     return data
   } catch (error) {
     if (isAxiosError(error) && error.response) {

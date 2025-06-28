@@ -2,6 +2,7 @@ import { getProjectById } from "@/api/ProjectAPI";
 import AddTaskModal from "@/components/tasks/AddTaskModal";
 import EditTaskData from "@/components/tasks/EditTaskData";
 import TaskList from "@/components/tasks/TaskList";
+import TaskModalDetails from "@/components/tasks/TaskModalDetails";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 
@@ -23,14 +24,14 @@ export default function ProjectDetailsView() {
     <div className="max-w-6xl mx-auto">
       <h1 className="text-4xl font-bold text-gray-800">{data.projectName}</h1>
       <p className="text-lg text-gray-600">{data.description}</p>
-      <nav className="mt-2 space-x-2 space-y-2">
+      <nav className="mt-2 space-x-3">
         <Link
           to="/"
           className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
         <button
           type="button"
-          className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white cursor-pointer"
+          className="bg-purple-400 hover:bg-purple-500 transition-all py-0.5 px-4 text-lg font-semibold text-white cursor-pointer"
           onClick={() => navigate("?newTask=true")}
         >
           Agregar Tarea
@@ -39,6 +40,7 @@ export default function ProjectDetailsView() {
       <TaskList tasks={data.tasks} />
       <AddTaskModal />
       <EditTaskData />
+      <TaskModalDetails projectId={projectId} />
     </div>
   )
 }
