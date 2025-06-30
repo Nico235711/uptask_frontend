@@ -1,23 +1,30 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import AppLayout from "./layouts/AppLayout";
+import AuthLayout from "./layouts/AuthLayout";
+import NotFoundView from "./views/404/NotFoundView";
+import LoginView from "./views/auth/LoginView";
+import RegisterView from "./views/auth/RegisterView";
 import DashboardView from "./views/DashboardView";
 import CreateProjectsView from "./views/projects/CreateProjectsView";
-import NotFoundView from "./views/404/NotFoundView";
-import ProjectDetailsView from "./views/projects/ProjectDetailsView";
 import EditProjectView from "./views/projects/EditProjectView";
+import ProjectDetailsView from "./views/projects/ProjectDetailsView";
 
 export default function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<AppLayout />}>
-          <Route element={<DashboardView />} index />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<DashboardView />} index />
           <Route path="/projects/create" element={<CreateProjectsView />} />
           <Route path="/projects/:projectId" element={<ProjectDetailsView />} />
           <Route path="/projects/:projectId/edit" element={<EditProjectView />} />
-          <Route path="/404" element={<NotFoundView />} />
         </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="/auth/login" element={<LoginView />} />
+          <Route path="/auth/register" element={<RegisterView />} />
+        </Route>
+        <Route path="/404" element={<NotFoundView />} />
       </Routes>
     </BrowserRouter>
   )

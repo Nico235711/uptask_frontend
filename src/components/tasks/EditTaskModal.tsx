@@ -85,7 +85,7 @@ export default function EditTaskModal({ data, taskId, projectId }: EditTaskModal
                   </DialogTitle>
 
                   <p className="text-xl font-bold">Llena el formulario y edita  {''}
-                    <span className="text-purple-600">una tarea</span>
+                    <span className="text-fuchsia-600">una tarea</span>
                   </p>
 
                   <form
@@ -97,7 +97,7 @@ export default function EditTaskModal({ data, taskId, projectId }: EditTaskModal
                     <input
                       type="submit"
                       value="Guardar Cambios"
-                      className="bg-purple-400 hover:bg-purple-500 transition-all py-1 px-4 text-lg font-semibold text-white w-full" />
+                      className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-1 px-4 text-lg font-semibold text-white w-full" />
                   </form>
 
                 </DialogPanel>
