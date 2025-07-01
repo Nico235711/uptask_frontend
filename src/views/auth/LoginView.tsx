@@ -1,7 +1,10 @@
-import { useForm } from "react-hook-form";
+import { login } from "@/api/AuthAPI";
 import ErrorMessage from "@/components/ErrorMessage";
 import type { UserLoginForm } from "@/types/auth";
-import { Link } from "react-router";
+import { useMutation } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { Link, useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 const initialValues: UserLoginForm = {
   email: '',
@@ -11,7 +14,19 @@ const initialValues: UserLoginForm = {
 export default function LoginView() {
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: initialValues })
 
-  const handleLogin = (formData: UserLoginForm) => { }
+  const navigate = useNavigate()
+  const { mutate } = useMutation({
+    mutationFn: login,
+    onSuccess: (response) => {
+      toast.success(response)
+      // navigate("/auth/confirm-account")
+    },
+    onError: (response) => {
+      toast.error(response.message)
+    }
+  })
+
+  const handleLogin = (formData: UserLoginForm) => mutate(formData)
 
   return (
     <>

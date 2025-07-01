@@ -8,6 +8,8 @@ import DashboardView from "./views/DashboardView";
 import CreateProjectsView from "./views/projects/CreateProjectsView";
 import EditProjectView from "./views/projects/EditProjectView";
 import ProjectDetailsView from "./views/projects/ProjectDetailsView";
+import ConfirmAccountView from "./views/auth/ConfirmAccountView";
+import RequestNewTokenView from "./views/auth/RequestNewToken";
 
 export default function App() {
 
@@ -23,6 +25,8 @@ export default function App() {
         <Route element={<AuthLayout />}>
           <Route path="/auth/login" element={<LoginView />} />
           <Route path="/auth/register" element={<RegisterView />} />
+          <Route path="/auth/confirm-account" element={<ConfirmAccountView />} />
+          <Route path="/auth/request-token" element={<RequestNewTokenView />} />
         </Route>
         <Route path="/404" element={<NotFoundView />} />
       </Routes>
