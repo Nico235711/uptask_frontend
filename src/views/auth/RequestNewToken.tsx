@@ -18,6 +18,7 @@ export default function RequestNewTokenView() {
   const { mutate } = useMutation({
     mutationFn: requestConfirmationToken,
     onSuccess: (response) => {
+      reset()
       toast.success(response)
       navigate("/auth/confirm-account")
     },
