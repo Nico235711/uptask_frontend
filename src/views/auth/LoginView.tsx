@@ -12,14 +12,17 @@ const initialValues: UserLoginForm = {
 }
 
 export default function LoginView() {
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: initialValues })
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: initialValues })
 
   const navigate = useNavigate()
   const { mutate } = useMutation({
     mutationFn: login,
     onSuccess: (response) => {
-      toast.success(response)
-      // navigate("/auth/confirm-account")
+      setTimeout(() => {
+        toast.success(response)
+      }, 100);
+      reset()
+      navigate("/")
     },
     onError: (response) => {
       toast.error(response.message)
@@ -86,21 +89,21 @@ export default function LoginView() {
           value='Iniciar Sesión'
           className="bg-fuchsia-600 hover:bg-fuchsia-700 w-full p-3  text-white font-black  text-xl cursor-pointer transition-all"
         />
-        <nav className="flex gap-5">
-          <p className="text-center">¿No tienes cuenta? Crea una {""}
-            <Link
-              to={"/auth/register"}
-              className="text-fuchsia-600 hover:underline"
-            >aquí</Link>
-          </p>
-          <p className="text-center">¿Olvidaste tu contraseña? Crea un nueva {""}
-            <Link
-              to={"/auth/forgot-password"}
-              className="text-fuchsia-600 hover:underline"
-            >aquí</Link>
-          </p>
-        </nav>
       </form>
+      <nav className="mt-10 space-y-3">
+        <p className="text-center text-white">¿No tienes cuenta? Crea una {""}
+          <Link
+            to={"/auth/register"}
+            className="text-fuchsia-600 hover:underline"
+          >aquí</Link>
+        </p>
+        <p className="text-center text-white">¿Olvidaste tu contraseña? Crea un nueva {""}
+          <Link
+            to={"/auth/forgot-password"}
+            className="text-fuchsia-600 hover:underline"
+          >aquí</Link>
+        </p>
+      </nav>
     </>
   )
 }

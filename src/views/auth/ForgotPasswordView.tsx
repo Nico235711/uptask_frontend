@@ -3,7 +3,7 @@ import ErrorMessage from "@/components/ErrorMessage";
 import type { ForgotPasswordForm } from "@/types/auth";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
 const initialValues: ForgotPasswordForm = {
@@ -13,10 +13,12 @@ const initialValues: ForgotPasswordForm = {
 export default function ForgotPasswordView() {
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: initialValues });
 
+  const navigate = useNavigate()
   const { mutate } = useMutation({
     mutationFn: forgotPassword,
     onSuccess: (response) => {
       toast.success(response)
+      navigate("/auth/new-password")
     },
     onError: (response) => {
       toast.error(response.message)

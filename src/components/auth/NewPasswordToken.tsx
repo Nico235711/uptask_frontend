@@ -1,10 +1,31 @@
+import { validateToken } from '@/api/AuthAPI';
+import type { ConfirmToken } from '@/types/auth';
 import { PinInput, PinInputField } from '@chakra-ui/pin-input';
+import { useMutation } from '@tanstack/react-query';
+import type { Dispatch, SetStateAction } from 'react';
 import { Link } from 'react-router';
+import { toast } from 'react-toastify';
 
-export default function NewPasswordToken() {
+type NewPasswordTokenProps = {
+  token: ConfirmToken["token"]
+  setToken: Dispatch<SetStateAction<string>>
+  setIsValidToken: Dispatch<SetStateAction<boolean>>
+}
 
-  const handleChange = (token: string) => { }
-  const handleComplete = (token: string) => { }
+export default function NewPasswordToken({ token, setToken, setIsValidToken }: NewPasswordTokenProps) {
+
+  const { mutate } = useMutation({
+    mutationFn: validateToken,
+    onSuccess: (response) => {
+      toast.success(response)
+      setIsValidToken(true)
+    },
+    onError: (response) => {
+      toast.error(response.message)
+    }
+  })
+  const handleChange = (token: ConfirmToken["token"]) => setToken(token)
+  const handleComplete = (token: ConfirmToken["token"]) => mutate({ token })
 
   return (
     <>
@@ -16,7 +37,7 @@ export default function NewPasswordToken() {
         >Código de 6 dígitos</label>
         <div className="flex justify-center gap-5">
           <PinInput
-            value={"123456"}
+            value={token}
             onChange={handleChange}
             onComplete={handleComplete}
           >

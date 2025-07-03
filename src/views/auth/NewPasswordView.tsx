@@ -1,8 +1,10 @@
-import NewPasswordToken from "@/components/auth/NewPasswordToken"
 import NewPasswordForm from "@/components/auth/NewPasswordForm"
+import NewPasswordToken from "@/components/auth/NewPasswordToken"
+import type { ConfirmToken } from "@/types/auth"
 import { useState } from "react"
 
 export default function NewPasswordView() {
+  const [token, setToken] = useState<ConfirmToken["token"]>("")
   const [isValidToken, setIsValidToken] = useState(false)
 
   return (
@@ -13,7 +15,13 @@ export default function NewPasswordView() {
         <span className=" text-fuchsia-500 font-bold"> por e-mail</span>
       </p>
 
-      {!isValidToken ? <NewPasswordToken /> : <NewPasswordForm />}
+      {!isValidToken ? 
+        <NewPasswordToken
+          token={token}
+          setToken={setToken}
+          setIsValidToken={setIsValidToken} 
+        /> : 
+        <NewPasswordForm token={token} />}
     </>
   )
 }

@@ -1,18 +1,39 @@
+import { updatePassword } from "@/api/AuthAPI";
 import ErrorMessage from "@/components/ErrorMessage";
-import type { NewPasswordForm } from "@/types/auth";
+import type { ConfirmToken, NewPasswordForm } from "@/types/auth";
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
-export default function NewPasswordForm() {
+const initialValues: NewPasswordForm = {
+  password: '',
+  password_confirmation: '',
+}
+
+type NewPasswordFormProps = {
+  token: ConfirmToken["token"]
+}
+
+export default function NewPasswordForm({ token }: NewPasswordFormProps) {
   const navigate = useNavigate()
-  const initialValues: NewPasswordForm = {
-    password: '',
-    password_confirmation: '',
+  const { register, handleSubmit, watch, reset, formState: { errors } } = useForm({ defaultValues: initialValues })
+
+  const { mutate } = useMutation({
+    mutationFn: updatePassword,
+    onSuccess: (response) => {
+      toast.success(response)
+      reset()
+      navigate("/auth/login")
+    },
+    onError: (response) => {
+      toast.error(response.message)
+    }
+  })
+  const handleNewPassword = (formData: NewPasswordForm) => {
+    const data = { formData, token }
+    mutate(data)
   }
-  const { register, handleSubmit, watch, reset, formState: { errors } } = useForm({ defaultValues: initialValues });
-
-
-  const handleNewPassword = (formData: NewPasswordForm) => { }
 
   const password = watch('password');
 

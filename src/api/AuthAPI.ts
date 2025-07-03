@@ -1,6 +1,11 @@
 import { api } from "@/lib/axios";
-import type { ConfirmToken, ForgotPasswordForm, RequestConfirmationTokenForm, UserLoginForm, UserRegistrationForm } from "@/types/auth";
+import type { ConfirmToken, ForgotPasswordForm, NewPasswordForm, RequestConfirmationTokenForm, UserLoginForm, UserRegistrationForm } from "@/types/auth";
 import { isAxiosError } from "axios";
+
+type AuthAPI = {
+  formData: NewPasswordForm
+  token: ConfirmToken["token"]
+}
 
 export const createAccount = async (formData: UserRegistrationForm) => {
   try {
@@ -53,6 +58,30 @@ export const login = async (formData: UserLoginForm) => {
 export const forgotPassword = async (formData: ForgotPasswordForm) => {
   try {
     const url = "/auth/forgot-password"
+    const { data } = await api.post<string>(url, formData)
+    return data
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      throw new Error(error.response.data.message)
+    }
+  }
+}
+
+export const validateToken = async (formData: ConfirmToken) => {
+  try {
+    const url = "/auth/validate-token"
+    const { data } = await api.post<string>(url, formData)
+    return data
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      throw new Error(error.response.data.message)
+    }
+  }
+}
+
+export const updatePassword = async ({ formData, token }: AuthAPI) => {
+  try {
+    const url = `/auth/update-password/${token}`
     const { data } = await api.post<string>(url, formData)
     return data
   } catch (error) {

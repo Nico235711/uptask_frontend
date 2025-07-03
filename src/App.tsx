@@ -5,7 +5,7 @@ import NotFoundView from "./views/404/NotFoundView";
 import ConfirmAccountView from "./views/auth/ConfirmAccountView";
 import ForgotPasswordView from "./views/auth/ForgotPasswordView";
 import LoginView from "./views/auth/LoginView";
-import NewPasswordToken from "./views/auth/NewPasswordView";
+import NewPasswordView from "./views/auth/NewPasswordView";
 import RegisterView from "./views/auth/RegisterView";
 import RequestNewTokenView from "./views/auth/RequestNewToken";
 import DashboardView from "./views/DashboardView";
@@ -30,7 +30,7 @@ export default function App() {
           <Route path="/auth/confirm-account" element={<ConfirmAccountView />} />
           <Route path="/auth/request-token" element={<RequestNewTokenView />} />
           <Route path="/auth/forgot-password" element={<ForgotPasswordView />} />
-          <Route path="/auth/new-password" element={<NewPasswordToken />} />
+          <Route path="/auth/new-password" element={<NewPasswordView />} />
         </Route>
         <Route path="/404" element={<NotFoundView />} />
       </Routes>
