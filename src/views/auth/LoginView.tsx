@@ -17,9 +17,9 @@ export default function LoginView() {
   const navigate = useNavigate()
   const { mutate } = useMutation({
     mutationFn: login,
-    onSuccess: (response) => {
+    onSuccess: () => {
       setTimeout(() => {
-        toast.success(response)
+        toast.success("Iniciando...")
       }, 100);
       reset()
       navigate("/")
