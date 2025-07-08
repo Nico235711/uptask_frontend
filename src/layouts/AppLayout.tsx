@@ -1,12 +1,18 @@
-import { Link, Outlet } from "react-router"
 import Logo from "@/components/Logo"
 import Navbar from "@/components/Navbar"
+import { useAuth } from "@/hooks/useAuth"
+import { Link, Navigate, Outlet } from "react-router"
 import { ToastContainer } from "react-toastify"
 
-export default function AppLayout() {
-  const year = new Date().getFullYear()
+const year = new Date().getFullYear()
 
-  return (
+export default function AppLayout() {
+  const { data, isError, isLoading } = useAuth()
+  
+  if (isLoading) return <p>Cargando...</p>
+  if (isError) return <Navigate to={"/auth/login"} />
+  
+  if (data) return (
     <>
       <header className="bg-gray-800 p-10">
         <div className="max-w-6xl mx-auto flex flex-col items-center lg:flex-row lg:justify-between">

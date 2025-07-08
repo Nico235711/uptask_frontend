@@ -91,3 +91,15 @@ export const updatePassword = async ({ formData, token }: AuthAPI) => {
     }
   }
 }
+
+export const getAuthenticatedUser = async () => {
+  try {
+    const url = `/auth/user`
+    const { data } = await api(url)
+    return data
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      throw new Error(error.response.data.message)
+    }
+  }
+}
