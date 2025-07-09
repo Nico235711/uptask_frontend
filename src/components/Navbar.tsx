@@ -1,9 +1,23 @@
-import { Fragment } from 'react'
+import type { User } from '@/types/user'
 import { Popover, PopoverButton, PopoverPanel, Transition } from '@headlessui/react'
 import { Bars3Icon } from '@heroicons/react/20/solid'
-import { Link } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { Fragment } from 'react'
+import { Link, useNavigate } from 'react-router'
 
-export default function Navbar() {
+type NavbarProps = {
+  user: User
+}
+
+export default function Navbar({ user }: NavbarProps) {
+  
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const logout = () => {
+    localStorage.removeItem("token")
+    queryClient.removeQueries({ queryKey: ["user"] })
+    navigate("/auth/login")
+  }
 
   return (
     <Popover className="relative">
@@ -22,7 +36,7 @@ export default function Navbar() {
       >
         <PopoverPanel className="absolute left-1/2 z-10 mt-5 flex w-screen lg:max-w-min -translate-x-1/2 lg:-translate-x-48">
           <div className="w-full lg:w-56 shrink rounded-xl bg-white p-4 text-sm font-semibold leading-6 text-gray-900 shadow-lg ring-1 ring-gray-900/5">
-            <p className='text-center'>Hola: Usuario</p>
+            <p className='text-center'>Hola: {user.name}</p>
             <Link
               to='/profile'
               className='block p-2 hover:text-fuchsia-950'
@@ -34,7 +48,7 @@ export default function Navbar() {
             <button
               className='block p-2 hover:text-fuchsia-950'
               type='button'
-              onClick={() => { }}
+              onClick={logout}
             >
               Cerrar Sesión
             </button>

@@ -1,5 +1,6 @@
 import { api } from "@/lib/axios";
 import type { ConfirmToken, ForgotPasswordForm, NewPasswordForm, RequestConfirmationTokenForm, UserLoginForm, UserRegistrationForm } from "@/types/auth";
+import { userSchema } from "@/types/user";
 import { isAxiosError } from "axios";
 
 type AuthAPI = {
@@ -96,7 +97,8 @@ export const getAuthenticatedUser = async () => {
   try {
     const url = `/auth/user`
     const { data } = await api(url)
-    return data
+    const result = userSchema.safeParse(data)
+    if (result.success) return result.data
   } catch (error) {
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.message)

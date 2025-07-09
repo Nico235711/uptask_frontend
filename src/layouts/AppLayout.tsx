@@ -22,7 +22,7 @@ export default function AppLayout() {
             </Link>
           </div>
           <div>
-            <Navbar />
+            <Navbar user={data} />
           </div>
         </div>
       </header>
