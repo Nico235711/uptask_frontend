@@ -84,20 +84,20 @@ export default function LoginView() {
         <input
           type="submit"
           value='Iniciar Sesión'
-          className="bg-fuchsia-600 hover:bg-fuchsia-700 w-full p-3  text-white font-black  text-xl cursor-pointer transition-all"
+          className="bg-fuchsia-500 hover:bg-fuchsia-700 w-full p-3  text-white font-black  text-xl cursor-pointer transition-all"
         />
       </form>
       <nav className="mt-10 space-y-3">
         <p className="text-center text-white">¿No tienes cuenta? Crea una {""}
           <Link
             to={"/auth/register"}
-            className="text-fuchsia-600 hover:underline"
+            className="text-fuchsia-500 hover:underline"
           >aquí</Link>
         </p>
         <p className="text-center text-white">¿Olvidaste tu contraseña? Crea un nueva {""}
           <Link
             to={"/auth/forgot-password"}
-            className="text-fuchsia-600 hover:underline"
+            className="text-fuchsia-500 hover:underline"
           >aquí</Link>
         </p>
       </nav>

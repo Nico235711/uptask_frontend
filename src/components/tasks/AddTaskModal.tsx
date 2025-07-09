@@ -85,7 +85,7 @@ export default function AddTaskModal() {
                   </DialogTitle>
 
                   <p className="text-xl font-bold">Llena el formulario y crea  {''}
-                    <span className="text-fuchsia-600">una tarea</span>
+                    <span className="text-fuchsia-500">una tarea</span>
                   </p>
 
                   <form
@@ -97,7 +97,7 @@ export default function AddTaskModal() {
                     <input
                       type="submit"
                       value="Crear Tarea"
-                      className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-1 px-4 text-lg font-semibold text-white w-full" />
+                      className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-1 px-4 text-lg font-semibold text-white w-full" />
                   </form>
 
                 </DialogPanel>

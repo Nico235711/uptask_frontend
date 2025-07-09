@@ -27,15 +27,19 @@ export default function ProjectDetailsView() {
       <nav className="mt-2 space-x-3">
         <Link
           to="/"
-          className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-1 px-4 text-lg font-semibold text-white"
+          className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
         <button
           type="button"
-          className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-0.5 px-4 text-lg font-semibold text-white cursor-pointer"
+          className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-0.5 px-4 text-lg font-semibold text-white cursor-pointer"
           onClick={() => navigate("?newTask=true")}
         >
           Agregar Tarea
         </button>
+        <Link
+          to={`/projects/${projectId}/team`}
+          className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-1 px-4 text-lg font-semibold text-white"
+        >Ver colaboradores</Link>
       </nav>
       <TaskList tasks={data.tasks} />
       <AddTaskModal />

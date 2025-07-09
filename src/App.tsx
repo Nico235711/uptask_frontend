@@ -12,6 +12,7 @@ import DashboardView from "./views/DashboardView";
 import CreateProjectsView from "./views/projects/CreateProjectsView";
 import EditProjectView from "./views/projects/EditProjectView";
 import ProjectDetailsView from "./views/projects/ProjectDetailsView";
+import ProjectTeamView from "./views/projects/ProjectTeamView";
 
 export default function App() {
 
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/projects/create" element={<CreateProjectsView />} />
           <Route path="/projects/:projectId" element={<ProjectDetailsView />} />
           <Route path="/projects/:projectId/edit" element={<EditProjectView />} />
+          <Route path="/projects/:projectId/team" element={<ProjectTeamView />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/auth/login" element={<LoginView />} />

@@ -8,7 +8,7 @@ export default function NotFoundView() {
       <nav className="mt-2">
         <Link
           to="/"
-          className="bg-fuchsia-400 py-1 px-4 text-lg font-semibold text-white"
+          className="bg-fuchsia-500 py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
       </nav>
 

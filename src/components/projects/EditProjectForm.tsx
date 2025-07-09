@@ -44,7 +44,7 @@ export default function EditProjectForm({ data, projectId }: EditProjectFormProp
       <nav className="mt-2">
         <Link
           to="/"
-          className="bg-fuchsia-400 py-1 px-4 text-lg font-semibold text-white"
+          className="bg-fuchsia-500 py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
       </nav>
       <div>
@@ -57,7 +57,7 @@ export default function EditProjectForm({ data, projectId }: EditProjectFormProp
           <input
             type="submit"
             value="Guardar Cambios"
-            className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-1 px-4 text-lg font-semibold text-white w-full"
+            className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-1 px-4 text-lg font-semibold text-white w-full"
           />
         </form>
       </div>

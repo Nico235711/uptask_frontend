@@ -34,7 +34,7 @@ export default function CreateProjectsView() {
       <nav className="mt-2">
         <Link
           to="/"
-          className="bg-fuchsia-400 py-1 px-4 text-lg font-semibold text-white"
+          className="bg-fuchsia-500 py-1 px-4 text-lg font-semibold text-white"
         >Volver a mis Proyectos</Link>
       </nav>
       <div>
@@ -47,7 +47,7 @@ export default function CreateProjectsView() {
           <input
             type="submit"
             value="Crear Proyecto"
-            className="bg-fuchsia-400 py-1 px-4 text-lg font-semibold text-white w-full"
+            className="bg-fuchsia-500 py-1 px-4 text-lg font-semibold text-white w-full"
           />
         </form>
       </div>

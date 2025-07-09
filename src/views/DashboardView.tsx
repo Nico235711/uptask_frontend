@@ -40,7 +40,7 @@ export default function DashboardView() {
             <nav className="mt-2">
               <Link
                 to="/projects/create"
-                className="bg-fuchsia-400 hover:bg-fuchsia-500 transition-all py-1 px-4 text-lg font-semibold text-white"
+                className="bg-fuchsia-500 hover:bg-fuchsia-600 transition-all py-1 px-4 text-lg font-semibold text-white"
               >Crear Proyecto</Link>
             </nav>
             <ul role="list" className="divide-y divide-gray-100 border border-gray-100 mt-10 bg-white shadow-lg">
@@ -106,7 +106,7 @@ export default function DashboardView() {
             No hay proyectos. Crea uno {""}
             <Link
               to="/projects/create"
-              className="text-fuchsia-400 hover:underline"
+              className="text-fuchsia-500 hover:underline"
             >aquí</Link>
           </p>
         )
