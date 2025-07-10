@@ -2,9 +2,9 @@ import { findMemberByEmail } from "@/api/TeamAPI";
 import type { TeamMemberForm } from "@/types/team";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { useNavigate, useParams } from "react-router";
-import { toast } from "react-toastify";
+import { useParams } from "react-router";
 import ErrorMessage from "../ErrorMessage";
+import SearchResults from "./SearchResults";
 
 const initialValues: TeamMemberForm = {
   email: ''
@@ -14,28 +14,20 @@ export default function AddMemberForm() {
   const params = useParams()
   const projectId = params.projectId!
 
-  const navigate = useNavigate()
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: initialValues })
 
-  const { data, mutate } = useMutation({
+  const mutation = useMutation({
     mutationFn: findMemberByEmail,
-    onSuccess: (response) => {
-      toast.success(response)
-      reset()
-      // queryClient.invalidateQueries({ queryKey: ["editProject", projectId] })
-      navigate(`/projects/${projectId}/team`)
-    },
-    onError: (response) => {
-      toast.error(response.message)
-    }
   })
 
   const handleSearchUser = async (formData: TeamMemberForm) => {
-    const data = {
-      projectId,
-      formData
-    }
-    mutate(data)
+    const data = { projectId, formData }
+    mutation.mutate(data)
+  }
+
+  const handleResetData = () => {
+    reset()
+    mutation.reset()
   }
 
   return (
@@ -74,6 +66,16 @@ export default function AddMemberForm() {
           value='Buscar Usuario'
         />
       </form>
+      <div className="mt-10">
+        {mutation.isPending && <p className="text-lg text-center">Cargando...</p>}
+        {mutation.isError && <p className="text-lg text-center text-red-600">{mutation.error.message}</p>}
+        {mutation.data && 
+        <SearchResults
+          user={mutation.data}
+          projectId={projectId} 
+          handleResetData={handleResetData} 
+        />}
+      </div>
     </>
   )
 }

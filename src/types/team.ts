@@ -1,10 +1,9 @@
 import { z } from "zod";
+import { userSchema } from "./user";
 
-export const teamSchema = z.object({
-  email: z.string(),
-  _id: z.string(),
-  name: z.string(),
-})
+export const teamSchema = userSchema
+export const teamSchemaArray = z.array(teamSchema)
 
-type TeamMember = z.infer<typeof teamSchema>
+export type TeamMember = z.infer<typeof teamSchema>
+export type TeamMembers = z.infer<typeof teamSchemaArray>
 export type TeamMemberForm = Pick<TeamMember, "email">

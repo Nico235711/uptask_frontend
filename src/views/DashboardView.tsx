@@ -1,4 +1,6 @@
 import { deleteProjectById, getAllProjects } from "@/api/ProjectAPI";
+import { useAuth } from "@/hooks/useAuth";
+import { isManager } from "@/utils/policies";
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid';
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,6 +10,7 @@ import { toast } from "react-toastify";
 
 export default function DashboardView() {
 
+  const { data: user, isLoading: authLoading } = useAuth()
   const { data, isLoading, isError } = useQuery({
     queryKey: ["projects"],
     queryFn: getAllProjects,
@@ -27,10 +30,9 @@ export default function DashboardView() {
     },
   })
 
-  if (isLoading) return <p>Cargando...</p>
+  if (isLoading && authLoading) return <p>Cargando...</p>
   if (isError) return <Navigate to="/404" />
-
-  if (data) return (
+  if (data && user) return (
     <>
       {
         data.length > 0 ? (
@@ -47,9 +49,14 @@ export default function DashboardView() {
               {data.map((project) => (
                 <li key={project._id} className="flex justify-between gap-x-6 px-5 py-10">
                   <div className="flex min-w-0 gap-x-4">
-                    <div className="min-w-0 flex-auto space-y-2">
-                      <Link to={`/projects/${project._id}`} 
-                      className="text-gray-600 cursor-pointer hover:underline text-3xl font-bold"
+                    <div className="min-w-0 flex-auto space-y-2 relative">
+                      {isManager(project.manager, user._id) ? (
+                        <p className="absolute -top-8 -left-8 px-3 py-1 rounded-full text-sm font-medium bg-amber-500 text-white">Manager</p>
+                      ) : (
+                        <p className="absolute -top-8 -left-8 px-3 py-1 rounded-full text-sm font-medium bg-sky-500 text-white">Colaborador</p>
+                      )}
+                      <Link to={`/projects/${project._id}`}
+                        className="text-gray-600 cursor-pointer hover:underline text-3xl font-bold"
                       >{project.projectName}</Link>
                       <p className="text-sm text-gray-400">
                         Cliente: {project.clientName}
@@ -78,21 +85,25 @@ export default function DashboardView() {
                               Ver Proyecto
                             </Link>
                           </MenuItem>
-                          <MenuItem>
-                            <Link to={`/projects/${project._id}/edit`}
-                              className='block px-3 py-1 text-sm leading-6 text-gray-900'>
-                              Editar Proyecto
-                            </Link>
-                          </MenuItem>
-                          <MenuItem>
-                            <button
-                              type='button'
-                              className='block px-3 py-1 text-sm leading-6 text-red-500'
-                              onClick={() => mutate(project._id)}
-                            >
-                              Eliminar Proyecto
-                            </button>
-                          </MenuItem>
+                          {isManager(project.manager, user._id) && (
+                            <>
+                              <MenuItem>
+                                <Link to={`/projects/${project._id}/edit`}
+                                  className='block px-3 py-1 text-sm leading-6 text-gray-900'>
+                                  Editar Proyecto
+                                </Link>
+                              </MenuItem>
+                              <MenuItem>
+                                <button
+                                  type='button'
+                                  className='block px-3 py-1 text-sm leading-6 text-red-500'
+                                  onClick={() => mutate(project._id)}
+                                >
+                                  Eliminar Proyecto
+                                </button>
+                              </MenuItem>
+                            </>
+                          )}
                         </MenuItems>
                       </Transition>
                     </Menu>
