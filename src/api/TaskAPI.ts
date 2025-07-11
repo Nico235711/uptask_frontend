@@ -26,7 +26,7 @@ export const getTaskById = async ({ projectId, taskId }: Pick<TaskAPI, "projectI
   try {
     const url = `/projects/${projectId}/tasks/${taskId}`
     const { data } = await api(url)
-    const result = taskSchema.safeParse(data.data)
+    const result = taskSchema.safeParse(data.data)    
     if (result.success) return result.data
   } catch (error) {
     if (isAxiosError(error) && error.response) {

@@ -6,12 +6,17 @@ import { useNavigate, useParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { deleteTaskById } from '@/api/TaskAPI';
 import { toast } from 'react-toastify';
+import { isManager } from '@/utils/policies';
+import type { Project } from '@/types/projects';
+import type { User } from '@/types/user';
 
 type TaskCardProps = {
   task: Task
+  managerId: Project["manager"]
+  userId: User["_id"]
 }
 
-export default function TaskCard({ task }: TaskCardProps) {
+export default function TaskCard({ task, userId, managerId }: TaskCardProps) {
 
   const navigate = useNavigate()
   const params = useParams()
@@ -31,7 +36,10 @@ export default function TaskCard({ task }: TaskCardProps) {
   return (
     <li className='p-5 bg-white flex justify-between'>
       <div className='space-y-3'>
-        <button type="button">{task.taskName}</button>
+        <button
+          type="button"
+          onClick={() => navigate(`?taskId=${task._id}`)}
+        >{task.taskName}</button>
         <p>{task.description}</p>
       </div>
       <div className="flex shrink-0 gap-x-6">
@@ -54,25 +62,29 @@ export default function TaskCard({ task }: TaskCardProps) {
                   Ver Tarea
                 </button>
               </MenuItem>
-              <MenuItem>
-                <button
-                  type='button'
-                  className='block px-3 py-1 text-sm leading-6 text-gray-900'
-                  onClick={() => navigate(`?editTask=${task._id}`)}
-                >
-                  Editar Tarea
-                </button>
-              </MenuItem>
+              {isManager(managerId, userId) && (
+                <>
+                  <MenuItem>
+                    <button
+                      type='button'
+                      className='block px-3 py-1 text-sm leading-6 text-gray-900'
+                      onClick={() => navigate(`?editTask=${task._id}`)}
+                    >
+                      Editar Tarea
+                    </button>
+                  </MenuItem>
 
-              <MenuItem>
-                <button
-                  type='button'
-                  className='block px-3 py-1 text-sm leading-6 text-red-500'
-                  onClick={() => mutate({ projectId, taskId: task._id })}
-                >
-                  Eliminar Tarea
-                </button>
-              </MenuItem>
+                  <MenuItem>
+                    <button
+                      type='button'
+                      className='block px-3 py-1 text-sm leading-6 text-red-500'
+                      onClick={() => mutate({ projectId, taskId: task._id })}
+                    >
+                      Eliminar Tarea
+                    </button>
+                  </MenuItem>
+                </>
+              )}
             </MenuItems>
           </Transition>
         </Menu>

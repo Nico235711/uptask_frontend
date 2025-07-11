@@ -9,6 +9,7 @@ export const projectSchema = z.object({
   description: z.string(),
   tasks: z.array(taskSchema),
   manager: z.string(userSchema.pick({_id: true})),
+  team: z.array(z.string(userSchema.pick({_id: true})))
 })
 
 export const dashboardProjectSchema = z.array(

@@ -1,9 +1,12 @@
 import type { Project } from "@/types/projects"
 import TaskCard from "./TaskCard"
 import { statusTranslations } from "@/locales/es"
+import type { User } from "@/types/user"
 
 type TaskListProps = {
   tasks: Project["tasks"]
+  managerId: Project["manager"]
+  userId: User["_id"]
 }
 
 type TaskStatusGroup = {
@@ -18,7 +21,7 @@ const initialStatusGroup: TaskStatusGroup = {
   completed: [],
 }
 
-const taskStatusClasses: { [k: string]: string }  = {
+const taskStatusClasses: { [k: string]: string } = {
   pending: "border-b-4 border-b-yellow-400",         // Pendiente
   onHold: "border-b-4 border-b-orange-500",          // En pausa
   inProgress: "border-b-4 border-b-blue-500",        // En progreso
@@ -27,8 +30,8 @@ const taskStatusClasses: { [k: string]: string }  = {
   cancelled: "border-b-4 border-b-red-500",          // Cancelada
 }
 
-export default function TaskList({ tasks }: TaskListProps) {
-  
+export default function TaskList({ tasks, userId, managerId }: TaskListProps) {
+
   const groupedTasks = tasks.reduce((acc, task) => {
     let currentGroup = acc[task.status] ? [...acc[task.status]] : [];
     currentGroup = [...currentGroup, task]
@@ -49,7 +52,14 @@ export default function TaskList({ tasks }: TaskListProps) {
               {tasks.length === 0 ? (
                 <li className="text-gray-500 text-center pt-3">No Hay tareas</li>
               ) : (
-                tasks.map(task => <TaskCard key={task._id} task={task} />)
+                tasks.map(task => (
+                  <TaskCard
+                    key={task._id}
+                    task={task}
+                    managerId={managerId}
+                    userId={userId}
+                  />)
+                )
               )}
             </ul>
           </div>

@@ -21,7 +21,7 @@ export default function ProjectDetailsView() {
     retry: false
   })
 
-  if (isLoading) return <p>Cargando...</p>
+  if (isLoading && authLoading) return <p>Cargando...</p>
   if (isError) return <Navigate to="/404" />
   if (data && user) return (
     <div className="max-w-6xl mx-auto">
@@ -48,7 +48,11 @@ export default function ProjectDetailsView() {
           </>
         )}
       </nav>
-      <TaskList tasks={data.tasks} />
+      <TaskList
+        tasks={data.tasks} 
+        managerId={data.manager} 
+        userId={user._id} 
+      />
       <AddTaskModal />
       <EditTaskData />
       <TaskModalDetails projectId={projectId} />
