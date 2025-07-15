@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { taskSchema } from "./tasks";
+import { taskProjectSchema } from "./tasks";
 import { userSchema } from "./user";
 
 export const projectSchema = z.object({
@@ -7,7 +7,7 @@ export const projectSchema = z.object({
   projectName: z.string(),
   clientName: z.string(),
   description: z.string(),
-  tasks: z.array(taskSchema),
+  tasks: z.array(taskProjectSchema),
   manager: z.string(userSchema.pick({_id: true})),
   team: z.array(z.string(userSchema.pick({_id: true})))
 })

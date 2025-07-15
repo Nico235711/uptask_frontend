@@ -34,10 +34,7 @@ export const getProjectById = async (projectId: Project["_id"]) => {
   try {
     const url = `/projects/${projectId}`
     const { data } = await api(url)
-    console.log(data)
-    const result = projectSchema.safeParse(data.data)
-    console.log(result);
-    
+    const result = projectSchema.safeParse(data.data)    
     if (result.success) return result.data
   } catch (error) {
     if (isAxiosError(error) && error.response) {

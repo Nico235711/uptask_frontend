@@ -11,6 +11,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router";
 export default function ProjectDetailsView() {
   const params = useParams()
   const projectId = params.projectId!
+  
 
   const navigate = useNavigate()
   const { data: user, isLoading: authLoading } = useAuth()
