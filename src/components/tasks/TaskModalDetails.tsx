@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Fragment, type ChangeEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
+import NotesPanel from '../notes/NotesPanel';
 
 type TaskModalDetailsProps = {
   projectId: Project["_id"]
@@ -88,17 +89,21 @@ export default function TaskModalDetails({ projectId }: TaskModalDetailsProps) {
                   >{data.taskName}
                   </DialogTitle>
                   <p className='text-lg text-slate-500 mb-2'>Descripción: {data.description}</p>
-                  <p className='text-lg text-slate-500 mb-2'>Historial de cambios:</p>
-                  <div className={`${data.completedBy.length ? "h-28 overflow-y-scroll border-2 border-gray-300 rounded": ""}`}>
-                    <ul className='list-decimal pl-10'>
-                      {data.completedBy.map(log => (
-                        <li
-                          className='text-lg text-slate-500 mb-2'
-                          key={log._id}
-                        >Estado: {statusTranslations[log.status]}. Modificada por: {log.user.name}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {data.completedBy.length ? (
+                    <>
+                      <p className='text-lg text-slate-500 mb-2'>Historial de cambios:</p>
+                      <div className="h-28 overflow-y-scroll border-2 border-gray-300 rounded">
+                        <ul className='list-decimal pl-10'>
+                          {data.completedBy.map(log => (
+                            <li
+                              className='text-lg text-slate-500 mb-2'
+                              key={log._id}
+                            >Estado: {statusTranslations[log.status]}. Modificada por: {log.user.name}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </>
+                  ) : null}
                   <div className='my-5 space-y-3'>
                     <label className='font-bold'>Estado Actual:</label>
                     <select
@@ -115,12 +120,13 @@ export default function TaskModalDetails({ projectId }: TaskModalDetailsProps) {
                       ))}
                     </select>
                   </div>
+                  <NotesPanel notes={data.notes} />
                 </DialogPanel>
               </TransitionChild>
             </div>
           </div>
-        </Dialog>
-      </Transition>
+        </Dialog >
+      </Transition >
     </>
   )
 }

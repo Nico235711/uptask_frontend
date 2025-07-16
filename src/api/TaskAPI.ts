@@ -25,7 +25,7 @@ export const createTask = async ({ formData, projectId }: Pick<TaskAPI, "formDat
 export const getTaskById = async ({ projectId, taskId }: Pick<TaskAPI, "projectId" | "taskId">)  => {
   try {
     const url = `/projects/${projectId}/tasks/${taskId}`
-    const { data } = await api(url)
+    const { data } = await api(url)    
     const result = taskSchema.safeParse(data.data)    
     if (result.success) return result.data
   } catch (error) {
