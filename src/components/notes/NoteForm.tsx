@@ -1,9 +1,9 @@
 import type { NoteFormData } from "@/types/notes"
 import { useForm } from "react-hook-form"
 import ErrorMessage from "../ErrorMessage"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { createNote } from "@/api/NoteAPI"
-import { useLocation, useNavigate, useParams } from "react-router"
+import { useLocation, useParams } from "react-router"
 import { toast } from "react-toastify"
 
 const initialValues: NoteFormData = {
@@ -14,11 +14,10 @@ export default function NoteForm() {
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ defaultValues: initialValues })
 
-  const navigate = useNavigate()
   const params = useParams()
   const projectId = params.projectId!
-  
-  const { pathname, search } = useLocation()
+  const queryClient = useQueryClient()
+  const { search } = useLocation()
   const queryParams = new URLSearchParams(search)
   const taskId = queryParams.get("taskId")!
   
@@ -27,7 +26,7 @@ export default function NoteForm() {
     onSuccess: (response) => {
       toast.success(response)
       reset()
-      navigate(pathname)
+      queryClient.invalidateQueries({ queryKey: ["taskId", taskId] })
     },
     onError: (response) => {
       toast.error(response.message)

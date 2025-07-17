@@ -6,6 +6,7 @@ export const authSchema = z.object({
   password: z.string(),
   password_confirmation: z.string(),
   token: z.string(),
+  current_password: z.string()
 })
 
 type Auth = z.infer<typeof authSchema>
@@ -14,6 +15,7 @@ export type UserRegistrationForm = Pick<Auth, "email" | "password" | "name" | "p
 
 export type ConfirmToken = Pick<Auth, "token">
 export type NewPasswordForm = Pick<Auth, "password" | "password_confirmation">
+export type ChangePasswordForm = Pick<Auth, "password" | "password_confirmation" | "current_password">
 export type RequestConfirmationTokenForm = Pick<Auth, "email">
 export type ForgotPasswordForm = Pick<Auth, "email">
 
