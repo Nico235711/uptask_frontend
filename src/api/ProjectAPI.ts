@@ -9,6 +9,8 @@ type ProjectAPI = {
 
 export const createProject = async (formData: ProjectFormData) => {
   try {
+    console.log(formData);
+    
     const { data } = await api.post<string>("/projects", formData)
     return data
   } catch (error) {
@@ -58,10 +60,10 @@ export const updateProjectById = async ({ formData, projectId }: ProjectAPI) => 
 export const deleteProjectById = async (projectId: Project["_id"]) => {
   try {
     const url = `/projects/${projectId}`
-    const { data } = await api.delete<string>(url)
+    const { data } = await api.delete<string>(url)    
     return data
   } catch (error) {
-    if (isAxiosError(error) && error.response) {
+    if (isAxiosError(error) && error.response) {      
       throw new Error(error.response.data.message)
     }
   }

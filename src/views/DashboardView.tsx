@@ -1,12 +1,12 @@
-import { deleteProjectById, getAllProjects } from "@/api/ProjectAPI";
+import { getAllProjects } from "@/api/ProjectAPI";
+import DeleteProjectModal from "@/components/projects/DeleteProjectModal";
 import { useAuth } from "@/hooks/useAuth";
 import { isManager } from "@/utils/policies";
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
 import { EllipsisVerticalIcon } from '@heroicons/react/20/solid';
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Fragment } from 'react';
 import { Link, Navigate, useNavigate } from "react-router";
-import { toast } from "react-toastify";
 
 export default function DashboardView() {
 
@@ -16,19 +16,6 @@ export default function DashboardView() {
     queryFn: getAllProjects,
   })
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
-
-  const { mutate } = useMutation({
-    mutationFn: deleteProjectById,
-    onSuccess: (response) => {
-      queryClient.invalidateQueries({ queryKey: ["projects"] })
-      toast.success(response)
-      navigate("/")
-    },
-    onError: (response) => {
-      toast.error(response.message)
-    },
-  })
 
   if (isLoading && authLoading) return <p>Cargando...</p>
   if (isError) return <Navigate to="/404" />
@@ -97,7 +84,7 @@ export default function DashboardView() {
                                 <button
                                   type='button'
                                   className='block px-3 py-1 text-sm leading-6 text-red-500'
-                                  onClick={() => mutate(project._id)}
+                                  onClick={() => navigate(`?deleteProject=${project._id}`)}
                                 >
                                   Eliminar Proyecto
                                 </button>
@@ -122,6 +109,7 @@ export default function DashboardView() {
           </p>
         )
       }
+      <DeleteProjectModal />
     </>
   )
 }

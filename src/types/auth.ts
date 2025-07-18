@@ -15,6 +15,7 @@ export type UserRegistrationForm = Pick<Auth, "email" | "password" | "name" | "p
 
 export type ConfirmToken = Pick<Auth, "token">
 export type NewPasswordForm = Pick<Auth, "password" | "password_confirmation">
+export type PasswordForm = Pick<Auth, "password">
 export type ChangePasswordForm = Pick<Auth, "password" | "password_confirmation" | "current_password">
 export type RequestConfirmationTokenForm = Pick<Auth, "email">
 export type ForgotPasswordForm = Pick<Auth, "email">
