@@ -4,13 +4,13 @@ export default function NotFoundView() {
 
   return (
     <>
-      <h1>Página en construcción...</h1>
-      <nav className="mt-2">
+      <h1 className="text-white text-4xl text-center">Página no encontrada 😢</h1>
+      <p className="mt-5 text-center">
         <Link
           to="/"
-          className="bg-fuchsia-500 py-1 px-4 text-lg font-semibold text-white"
+          className="text-fuchsia-500 py-1 px-4 text-lg font-semibold"
         >Volver a mis Proyectos</Link>
-      </nav>
+      </p>
 
     </>)
 }

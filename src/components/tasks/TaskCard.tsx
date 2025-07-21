@@ -1,22 +1,31 @@
-import { Fragment } from 'react'
+import { deleteTaskById } from '@/api/TaskAPI';
+import type { Project } from '@/types/projects';
+import type { TaskProject } from '@/types/tasks';
+import type { User } from '@/types/user';
+import { isManager } from '@/utils/policies';
+import { useDraggable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/20/solid";
-import type { Task } from '@/types/tasks';
-import { useNavigate, useParams } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { deleteTaskById } from '@/api/TaskAPI';
+import { Fragment } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { toast } from 'react-toastify';
-import { isManager } from '@/utils/policies';
-import type { Project } from '@/types/projects';
-import type { User } from '@/types/user';
 
 type TaskCardProps = {
-  task: Task
+  task: TaskProject
   managerId: Project["manager"]
   userId: User["_id"]
 }
 
 export default function TaskCard({ task, userId, managerId }: TaskCardProps) {
+
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
+    id: task._id,
+  });
+  const style = {
+    transform: CSS.Translate.toString(transform)
+  }
 
   const navigate = useNavigate()
   const params = useParams()
@@ -34,7 +43,13 @@ export default function TaskCard({ task, userId, managerId }: TaskCardProps) {
   })
 
   return (
-    <li className='p-5 bg-white flex justify-between'>
+    <li
+      className='p-5 bg-white flex justify-between'
+      {...attributes}
+      {...listeners}
+      ref={setNodeRef}
+      style={style}
+    >
       <div className='space-y-3'>
         <button
           type="button"

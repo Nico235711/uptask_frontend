@@ -12,6 +12,12 @@ export const projectSchema = z.object({
   team: z.array(z.string(userSchema.pick({_id: true})))
 })
 
+export const editProjectSchema = projectSchema.pick({
+  projectName: true,
+  clientName: true,
+  description: true,
+})
+
 export const dashboardProjectSchema = z.array(
   projectSchema.pick({
     _id: true,

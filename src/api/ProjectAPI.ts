@@ -1,5 +1,5 @@
 import { api } from "@/lib/axios";
-import { dashboardProjectSchema, projectSchema, type Project, type ProjectFormData } from "@/types/projects";
+import { dashboardProjectSchema, editProjectSchema, projectSchema, type Project, type ProjectFormData } from "@/types/projects";
 import { isAxiosError } from "axios";
 
 type ProjectAPI = {
@@ -33,6 +33,19 @@ export const getAllProjects = async () => {
 }
 
 export const getProjectById = async (projectId: Project["_id"]) => {
+  try {
+    const url = `/projects/${projectId}`
+    const { data } = await api(url)
+    const result = editProjectSchema.safeParse(data.data)    
+    if (result.success) return result.data
+  } catch (error) {
+    if (isAxiosError(error) && error.response) {
+      throw new Error(error.response.data .message)
+    }
+  }
+}
+
+export const getFullProjectById = async (projectId: Project["_id"]) => {
   try {
     const url = `/projects/${projectId}`
     const { data } = await api(url)

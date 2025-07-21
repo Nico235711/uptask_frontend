@@ -34,4 +34,5 @@ export const taskProjectSchema = taskSchema.pick({
 })
 
 export type Task = z.infer<typeof taskSchema>
+export type TaskProject = z.infer<typeof taskProjectSchema>
 export type TaskFormData = Pick<Task, "taskName" | "description">

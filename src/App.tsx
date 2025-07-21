@@ -10,12 +10,12 @@ import NewPasswordView from "./views/auth/NewPasswordView";
 import RegisterView from "./views/auth/RegisterView";
 import RequestNewTokenView from "./views/auth/RequestNewToken";
 import DashboardView from "./views/DashboardView";
-import ChangePasswordView from "./views/profile/ChangePassWordView";
 import ProfileView from "./views/profile/ProfileView";
 import CreateProjectsView from "./views/projects/CreateProjectsView";
 import EditProjectView from "./views/projects/EditProjectView";
 import ProjectDetailsView from "./views/projects/ProjectDetailsView";
 import ProjectTeamView from "./views/projects/ProjectTeamView";
+import ChangePasswordView from "./views/profile/ChangePasswordView";
 
 export default function App() {
 
@@ -42,7 +42,9 @@ export default function App() {
           <Route path="/auth/forgot-password" element={<ForgotPasswordView />} />
           <Route path="/auth/new-password" element={<NewPasswordView />} />
         </Route>
-        <Route path="/404" element={<NotFoundView />} />
+        <Route element={<AuthLayout />}>
+          <Route path="*" element={<NotFoundView />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
